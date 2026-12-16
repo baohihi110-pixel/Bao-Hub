@@ -1,0 +1,310 @@
+
+--==================================================
+--              BAO HUB V2
+--          Created by baohihi110-pixel
+--==================================================
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- Xoa giao dien cu
+local OldGui = PlayerGui:FindFirstChild("BaoHubV2")
+if OldGui then
+    OldGui:Destroy()
+end
+
+-- GUI
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "BaoHubV2"
+Gui.ResetOnSpawn = false
+Gui.Parent = PlayerGui
+
+-- MAIN FRAME
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.Size = UDim2.fromOffset(540, 360)
+Main.Position = UDim2.new(0.5, -270, 0.5, -180)
+Main.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+Main.BorderSizePixel = 0
+Main.Parent = Gui
+
+Instance.new("UICorner", Main).CornerRadius =
+    UDim.new(0, 12)
+
+local Stroke = Instance.new("UIStroke")
+Stroke.Color = Color3.fromRGB(210, 25, 35)
+Stroke.Thickness = 2
+Stroke.Parent = Main
+
+-- HEADER
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 48)
+Header.BackgroundColor3 = Color3.fromRGB(155, 0, 15)
+Header.BorderSizePixel = 0
+Header.Parent = Main
+
+Instance.new("UICorner", Header).CornerRadius =
+    UDim.new(0, 12)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -110, 1, 0)
+Title.Position = UDim2.fromOffset(15, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "BAO HUB V2"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 23
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Header
+
+-- CLOSE BUTTON
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.fromOffset(35, 30)
+Close.Position = UDim2.new(1, -42, 0, 9)
+Close.Text = "X"
+Close.TextColor3 = Color3.new(1, 1, 1)
+Close.BackgroundColor3 = Color3.fromRGB(70, 0, 0)
+Close.Font = Enum.Font.GothamBold
+Close.TextSize = 16
+Close.Parent = Header
+
+Instance.new("UICorner", Close).CornerRadius =
+    UDim.new(0, 7)
+
+Close.MouseButton1Click:Connect(function()
+    Gui:Destroy()
+end)
+
+-- MINIMIZE BUTTON
+local Minimize = Instance.new("TextButton")
+Minimize.Size = UDim2.fromOffset(35, 30)
+Minimize.Position = UDim2.new(1, -82, 0, 9)
+Minimize.Text = "-"
+Minimize.TextColor3 = Color3.new(1, 1, 1)
+Minimize.BackgroundColor3 = Color3.fromRGB(70, 0, 0)
+Minimize.Font = Enum.Font.GothamBold
+Minimize.TextSize = 20
+Minimize.Parent = Header
+
+Instance.new("UICorner", Minimize).CornerRadius =
+    UDim.new(0, 7)
+
+-- SIDEBAR
+local Sidebar = Instance.new("Frame")
+Sidebar.Position = UDim2.fromOffset(10, 60)
+Sidebar.Size = UDim2.fromOffset(145, 290)
+Sidebar.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+Sidebar.BorderSizePixel = 0
+Sidebar.Parent = Main
+
+Instance.new("UICorner", Sidebar).CornerRadius =
+    UDim.new(0, 8)
+
+-- CONTENT
+local Content = Instance.new("Frame")
+Content.Position = UDim2.fromOffset(165, 60)
+Content.Size = UDim2.fromOffset(365, 290)
+Content.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+Content.BorderSizePixel = 0
+Content.Parent = Main
+
+Instance.new("UICorner", Content).CornerRadius =
+    UDim.new(0, 8)
+
+local PageTitle = Instance.new("TextLabel")
+PageTitle.Size = UDim2.new(1, -20, 0, 35)
+PageTitle.Position = UDim2.fromOffset(10, 5)
+PageTitle.BackgroundTransparency = 1
+PageTitle.Text = "WELCOME TO BAO HUB"
+PageTitle.TextColor3 = Color3.fromRGB(255, 70, 70)
+PageTitle.Font = Enum.Font.GothamBold
+PageTitle.TextSize = 18
+PageTitle.TextXAlignment = Enum.TextXAlignment.Left
+PageTitle.Parent = Content
+
+local Info = Instance.new("TextLabel")
+Info.Position = UDim2.fromOffset(10, 45)
+Info.Size = UDim2.new(1, -20, 0, 45)
+Info.BackgroundTransparency = 1
+Info.Text = "Welcome, " .. Player.Name .. "!"
+Info.TextColor3 = Color3.new(1, 1, 1)
+Info.Font = Enum.Font.Gotham
+Info.TextSize = 15
+Info.TextXAlignment = Enum.TextXAlignment.Left
+Info.Parent = Content
+
+local Status = Instance.new("TextLabel")
+Status.Position = UDim2.fromOffset(10, 95)
+Status.Size = UDim2.new(1, -20, 0, 30)
+Status.BackgroundTransparency = 1
+Status.Text = "BAO HUB V2 | Ready"
+Status.TextColor3 = Color3.fromRGB(100, 255, 140)
+Status.Font = Enum.Font.Gotham
+Status.TextSize = 14
+Status.TextXAlignment = Enum.TextXAlignment.Left
+Status.Parent = Content
+
+-- PAGE SYSTEM
+local Pages = {}
+
+local function CreatePage(name)
+    local Page = Instance.new("Frame")
+    Page.Name = name
+    Page.Size = UDim2.new(1, -20, 1, -145)
+    Page.Position = UDim2.fromOffset(10, 140)
+    Page.BackgroundTransparency = 1
+    Page.Visible = false
+    Page.Parent = Content
+
+    local Layout = Instance.new("UIListLayout")
+    Layout.Padding = UDim.new(0, 8)
+    Layout.Parent = Page
+
+    Pages[name] = Page
+    return Page
+end
+
+local function CreateButton(parent, name, callback)
+    local Button = Instance.new("TextButton")
+    Button.Size = UDim2.new(1, 0, 0, 38)
+    Button.BackgroundColor3 = Color3.fromRGB(125, 0, 15)
+    Button.Text = name
+    Button.TextColor3 = Color3.new(1, 1, 1)
+    Button.Font = Enum.Font.GothamBold
+    Button.TextSize = 14
+    Button.Parent = parent
+
+    Instance.new("UICorner", Button).CornerRadius =
+        UDim.new(0, 7)
+
+    Button.MouseButton1Click:Connect(callback)
+    return Button
+end
+
+local function CreateToggle(parent, name)
+    local enabled = false
+
+    local Button = CreateButton(parent, name .. ": OFF", function()
+        enabled = not enabled
+        Button.Text = name .. (enabled and ": ON" or ": OFF")
+        Button.BackgroundColor3 = enabled
+            and Color3.fromRGB(0, 120, 55)
+            or Color3.fromRGB(125, 0, 15)
+
+        Status.Text = name .. (enabled and " enabled" or " disabled")
+    end)
+end
+
+-- PAGES
+local Farm = CreatePage("Farm")
+local Fruit = CreatePage("Fruit")
+local Raid = CreatePage("Raid")
+local Boss = CreatePage("Boss")
+local Settings = CreatePage("Settings")
+
+CreateToggle(Farm, "Farm Level")
+CreateToggle(Farm, "Farm Mastery")
+
+CreateButton(Fruit, "Fruit Finder", function()
+    Status.Text = "Fruit Finder: UI Demo"
+end)
+
+CreateButton(Fruit, "Fruit Information", function()
+    Status.Text = "Fruit Information selected"
+end)
+
+CreateToggle(Raid, "Raid Assistant")
+CreateToggle(Boss, "Boss Tracker")
+
+CreateButton(Settings, "Reset Status", function()
+    Status.Text = "BAO HUB V2 | Ready"
+end)
+
+-- MENU BUTTONS
+local function AddTab(name, page)
+    local Button = Instance.new("TextButton")
+    Button.Size = UDim2.new(1, -12, 0, 38)
+    Button.Position = UDim2.fromOffset(6, 0)
+    Button.BackgroundColor3 = Color3.fromRGB(65, 0, 10)
+    Button.Text = name
+    Button.TextColor3 = Color3.new(1, 1, 1)
+    Button.Font = Enum.Font.GothamBold
+    Button.TextSize = 14
+    Button.Parent = Sidebar
+
+    Instance.new("UICorner", Button).CornerRadius =
+        UDim.new(0, 7)
+
+    Button.MouseButton1Click:Connect(function()
+        for _, p in pairs(Pages) do
+            p.Visible = false
+        end
+
+        page.Visible = true
+        PageTitle.Text = "BAO HUB | " .. name
+        Status.Text = name .. " selected"
+    end)
+end
+
+local TabLayout = Instance.new("UIListLayout")
+TabLayout.Padding = UDim.new(0, 8)
+TabLayout.Parent = Sidebar
+
+AddTab("FARM", Farm)
+AddTab("FRUIT", Fruit)
+AddTab("RAID", Raid)
+AddTab("BOSS", Boss)
+AddTab("SETTINGS", Settings)
+
+Farm.Visible = true
+
+-- MINIMIZE
+local minimized = false
+
+Minimize.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    Sidebar.Visible = not minimized
+    Content.Visible = not minimized
+
+    Main.Size = minimized
+        and UDim2.fromOffset(540, 48)
+        or UDim2.fromOffset(540, 360)
+
+    Minimize.Text = minimized and "+" or "-"
+end)
+
+-- DRAG WINDOW
+local dragging = false
+local dragStart
+local startPos
+
+Header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = Main.Position
+    end
+end)
+
+Header.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = input.Position - dragStart
+        Main.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+print("BAO HUB V2 loaded successfully!")
